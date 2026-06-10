@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KZN Boutique</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Palette of Pink Shades */
+            --hot-pink: #ff1493;
+            --deep-pink: #ff69b4;
+            --pastel-pink: #ffb6c1;
+            --light-pink: #fff0f5;
+            --bubblegum: #ff8da1;
+            --dark-berry: #2b0016;
+            
+            /* UI Elements */
+            --bg-color: #fff0f5;
+            --card-bg: rgba(255, 255, 255, 0.7);
+            --text-color: #2b0016;
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #1a000e;
+            --card-bg: rgba(43, 0, 22, 0.6);
+            --text-color: #fff0f5;
+            --light-pink: #2b0016;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+
+        /* Ambient Background Glows */
+        .glow-1, .glow-2 {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,20,147,0.3) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(50px);
+            animation: float 8s ease-in-out infinite alternate;
+        }
+        .glow-1 { top: -10%; left: -10%; }
+        .glow-2 { bottom: 10%; right: -10%; animation-delay: 4s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 50px) scale(1.2); }
+        }
+
+        /* Navigation Bar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 20, 147, 0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--hot-pink), var(--bubblegum));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--hot-pink);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            cursor: pointer;
+            font-size: 20px;
+            color: var(--hot-pink);
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 120px 8% 60px;
+            gap: 40px;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            color: var(--hot-pink);
+            text-shadow: 2px 2px var(--pastel-pink);
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* Interactive Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 35px;
+            background: linear-gradient(45deg, var(--hot-pink), var(--deep-pink));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 20, 147, 0.6);
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Instagram Style Profile Card Feature */
+        .insta-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 25px;
+            width: 350px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transform: rotate(3deg);
+            transition: var(--transition);
+        }
+
+        .insta-card:hover {
+            transform: rotate(0deg) scale(1.03);
+        }
+
+        /* Instagram Stories Component */
+        .stories-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            justify-content: center;
+        }
+
+        .story-ring {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #fdf497 0%, #fdf497 5%, #fd5949 45%,#d6249f 60%,#285AEB 90%);
+            padding: 3px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .story-ring:hover {
+            transform: scale(1.1);
+        }
+
+        .story-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--bg-color);
+            padding: 2px;
+        }
+
+        .story-inner img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .insta-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .insta-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--hot-pink);
+        }
+
+        .insta-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .insta-actions {
+            display: flex;
+            gap: 15px;
+            font-size: 20px;
+            color: var(--hot-pink);
+            margin-bottom: 10px;
+        }
+
+        .insta-actions i {
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .insta-actions i:hover {
+            transform: scale(1.2);
+        }
+
+        /* Interactive Product Section */
+        .products {
+            padding: 80px 8%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .filter-btn {
+            padding: 8px 25px;
+            border: 2px solid var(--hot-pink);
+            background: transparent;
+            color: var(--text-color);
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--hot-pink);
+            color: white;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 20, 147, 0.1);
+            transition: var(--transition);
+            display: none; /* Controlled by JS */
+        }
+
+        .product-card.show {
+            display: block;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        /* Interactive Modal Box for Stories */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            width: 90%;
+            max-width: 400px;
+            height: 70vh;
+            background: #000;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .modal-content img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            z-index: 2001;
+        }
+
+        .story-progress {
+            position: absolute;
+            top: 5px;
+            left: 5%;
+            width: 90%;
+            height: 3px;
+            background: rgba(255,255,255,0.3);
+        }
+
+        .story-progress-bar {
+            width: 0%;
+            height: 100%;
+            background: white;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--light-pink);
+            text-align: center;
+            padding: 40px;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 20, 147, 0.1);
+        }
+
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .footer-socials a {
+            color: var(--hot-pink);
+            transition: var(--transition);
+        }
+
+        .footer-socials a:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 140px;
+            }
+            .nav-links {
+                display: none; /* Can be expanded with a hamburger menu */
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+
+    <nav>
+        <div class="logo"><i class="fab fa-instagram"></i> KZN.Boutique</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Collection</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="https://instagram.com" target="_blank" class="btn">Follow Us</a></li>
+            <li><i class="fas fa-moon theme-toggle" id="theme-btn"></i></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>True Beauty Comes From<span>Within</span></h1>
+            <p>We craft eye-catching designs, high-end products, and interactive digital social experiences designed entirely to make your feed pop.</p>
+            <a href="#products" class="btn">Explore Shop</a>
+        </div>
+        
+        <div class="hero-image">
+            <div class="insta-card">
+                <div class="stories-container">
+                    <div class="story-ring" onclick="openStory('https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=500&q=80')">
+                        <div class="story-inner"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="avatar"></div>
+                    </div>
+                    <div class="story-ring" onclick="openStory('https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=500&q=80')">
+                        <div class="story-inner"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=150&q=80" alt="avatar"></div>
+                    </div>
+                </div>
+                
+                <div class="insta-header">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Profile" class="insta-avatar">
+                    <div>
+                        <strong>@kzn.boutique</strong>
+                        <p style="font-size: 11px; opacity: 0.6;">Belmopan City</p>
+                    </div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1509281373149-e957c6296406?auto=format&fit=crop&w=500&q=80" alt="Feed Post" class="insta-img" id="post-img">
+                <div class="insta-actions">
+                    <i class="far fa-heart" id="like-btn" onclick="toggleLike()"></i>
+                    <i class="far fa-comment"></i>
+                    <i class="far fa-paper-plane"></i>
+                </div>
+                <p style="font-size: 14px;"><strong id="like-count">1,240</strong> likes</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="products" id="products">
+        <h2 class="section-title">Our Best Sellers</h2>
+        <p>Filtered in shades of neon, blush, and bubblegum</p>
+        
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterCategory('all')">All Shades</button>
+            <button class="filter-btn" onclick="filterCategory('neon')">Neon Pink</button>
+            <button class="filter-btn" onclick="filterCategory('pastel')">Pastel Blush</button>
+        </div>
+
+        <div class="product-grid">
+            <div class="product-card neon">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80" alt="Neon Sneaker">
+                <h3>Cyber Kickz</h3>
+                <p style="color: var(--hot-pink); font-weight: bold; margin: 10px 0;">$120.00</p>
+                <button class="btn" style="padding: 8px 20px; font-size: 14px;">Add to Bag</button>
+            </div>
+            <div class="product-card pastel">
+                <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=400&q=80" alt="Perfume">
+                <h3>Blush Blossom Balm</h3>
+                <p style="color: var(--hot-pink); font-weight: bold; margin: 10px 0;">$45.00</p>
+                <button class="btn" style="padding: 8px 20px; font-size: 14px;">Add to Bag</button>
+            </div>
+            <div class="product-card neon">
+                <img src="https://images.unsplash.com/photo-1564951434112-64d74cc2a2d7?auto=format&fit=crop&w=400&q=80" alt="Drink">
+                <h3>Neon Fizz Energy</h3>
+                <p style="color: var(--hot-pink); font-weight: bold; margin: 10px 0;">$6.00</p>
+                <button class="btn" style="padding: 8px 20px; font-size: 14px;">Add to Bag</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal" id="storyModal">
+        <span class="modal-close" onclick="closeStory()">&times;</span>
+        <div class="modal-content">
+            <div class="story-progress"><div class="story-progress-bar" id="progressBar"></div></div>
+            <img src="" id="storyImage" alt="Story Content">
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-socials">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p>&copy; 2026 KZN BOUTIQUE </p>
+    </footer>
+
+    <script>
+        // 1. Dark/Light Mode Theme Toggle
+        const themeBtn = document.getElementById('theme-btn');
+        themeBtn.addEventListener('click', () => {
+            if(document.body.getAttribute('data-theme') === 'dark') {
+                document.body.removeAttribute('data-theme');
+                themeBtn.classList.replace('fa-sun', 'fa-moon');
+            } else {
+                document.body.setAttribute('data-theme', 'dark');
+                themeBtn.classList.replace('fa-moon', 'fa-sun');
+            }
+        });
+
+        // 2. Instagram Interactive Like Feature
+        let liked = false;
+        function toggleLike() {
+            const likeBtn = document.getElementById('like-btn');
+            const likeCount = document.getElementById('like-count');
+            if(!liked) {
+                likeBtn.classList.replace('far', 'fas');
+                likeBtn.style.color = '#ff1493';
+                likeCount.innerText = '1,241';
+                liked = true;
+            } else {
+                likeBtn.classList.replace('fas', 'far');
+                likeBtn.style.color = '';
+                likeCount.innerText = '1,240';
+                liked = false;
+            }
+        }
+
+        // 3. Dynamic Store Catalog Filter
+        function filterCategory(category) {
+            // Update Active Class on Buttons
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Filter cards
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                if(category === 'all' || card.classList.contains(category)) {
+                    card.classList.add('show');
+                } else {
+                    card.classList.remove('show');
+                }
+            });
+        }
+        // Initialize showing all cards
+        filterCategory('all');
+
+        // 4. Simulated Instagram Story Open/Progress bar feature
+        let storyInterval;
+        function openStory(imgUrl) {
+            const modal = document.getElementById('storyModal');
+            const modalImg = document.getElementById('storyImage');
+            const progressBar = document.getElementById('progressBar');
+            
+            modalImg.src = imgUrl;
+            modal.style.display = 'flex';
+            
+            let width = 0;
+            clearInterval(storyInterval);
+            storyInterval = setInterval(() => {
+                if(width >= 100) {
+                    closeStory();
+                } else {
+                    width++;
+                    progressBar.style.width = width + '%';
+                }
+            }, 40); // 4 seconds total duration
+        }
+
+        function closeStory() {
+            document.getElementById('storyModal').style.display = 'none';
+            clearInterval(storyInterval);
+        }
+    </script>
+</body>
+</html>
